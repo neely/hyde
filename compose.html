@@ -460,6 +460,12 @@ body {
       autocorrect="on" autocapitalize="sentences" oninput="scheduleSave()">
   </div>
 
+  <div class="field">
+    <label for="f-image">Cover Image <span style="opacity:.5;font-size:7px">(optional — link share preview)</span></label>
+    <input id="f-image" type="text" placeholder="/images/2026-slug/cover.jpg"
+      autocapitalize="none" autocorrect="off" oninput="scheduleSave()">
+  </div>
+
   <div class="field" style="border-bottom:none">
     <label>Tags</label>
     <div class="tags-wrap" id="tags-wrap">
@@ -683,6 +689,7 @@ function saveNow() {
     date:    document.getElementById('f-date').value,
     layout:  document.getElementById('f-layout').value,
     excerpt: document.getElementById('f-excerpt').value,
+    image:   document.getElementById('f-image').value,
     tags:    [...tags],
     body:    document.getElementById('md-area').value,
     draft:   document.getElementById('draft-toggle').checked,
@@ -697,6 +704,7 @@ function restoreDraft() {
   document.getElementById('f-date').value    = d.date    || todayISO();
   document.getElementById('f-layout').value  = d.layout  || 'post';
   document.getElementById('f-excerpt').value = d.excerpt || '';
+  document.getElementById('f-image').value   = d.image   || '';
   document.getElementById('md-area').value   = d.body    || '';
   document.getElementById('draft-toggle').checked = !!d.draft;
   tags = d.tags || [];
@@ -955,6 +963,7 @@ async function loadPost(filename, path, kind) {
       document.getElementById('f-title').value   = get('title');
       document.getElementById('f-layout').value  = get('layout') || 'post';
       document.getElementById('f-excerpt').value = get('excerpt');
+      document.getElementById('f-image').value   = get('image');
       const tagsRaw = get('tags');
       tags = tagsRaw ? tagsRaw.replace(/[\[\]]/g,'').split(',').map(t=>t.trim()).filter(Boolean) : [];
       renderTags();
@@ -1133,12 +1142,14 @@ function buildFrontMatter() {
   const date    = document.getElementById('f-date').value;
   const layout  = document.getElementById('f-layout').value.trim() || 'post';
   const excerpt = document.getElementById('f-excerpt').value.trim();
+  const image   = document.getElementById('f-image').value.trim();
   let fm = '---\n';
   fm += `layout: ${layout}\n`;
   fm += `title: "${title.replace(/"/g,'\\"')}"\n`;
   if (date)        fm += `date: ${date}\n`;
   if (tags.length) fm += `tags: [${tags.join(', ')}]\n`;
   if (excerpt)     fm += `excerpt: "${excerpt.replace(/"/g,'\\"')}"\n`;
+  if (image)       fm += `image: ${image}\n`;
   fm += '---\n';
   return fm;
 }

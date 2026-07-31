@@ -23,7 +23,8 @@ Open `_config.yml` and replace the placeholders:
 - `name` — your blog's name
 - `author` — your name
 - `description` — a short tagline
-- `avatar` — point this at your own image, or upload one to `/images/`
+- `avatar` — point this at your own image, or upload one to `/images/`. This is just the small photo in the site header — it's deliberately *not* used as the default link-share preview image (see `social_image` below).
+- `social_image` — optional. A banner/logo image (1200×630 recommended) shown when someone shares a link to your blog and the specific post doesn't set its own cover image. Leave commented out if you don't have one yet — posts will just share with no preview image rather than defaulting to your headshot.
 - `url` / `enforce_ssl` — your site URL
 - `footer-links` — fill in whichever social accounts you want shown, leave the rest blank
 
@@ -78,12 +79,13 @@ Once everything above is done — delete this entire section from the README, de
 
 ## Using the composer day to day
 
-Open `compose.html` on your site. Front matter (title, date, tags, excerpt) is handled by form fields — you just write the body in Markdown.
+Open `compose.html` on your site. Front matter (title, date, tags, excerpt, cover image) is handled by form fields — you just write the body in Markdown.
 
 A few things worth knowing:
 
 - **Paragraphs need a blank line between them.** Single returns join onto the same line, same as standard Markdown/Kramdown. The composer has a `¶` button that inserts an extra visual gap if you want more space than a normal paragraph break gives you.
-- **Pasting a screenshot** while writing stages it as an image, resizes it, and inserts the right Markdown reference automatically.
+- **Pasting a screenshot** while writing stages it as an image, resizes it, and inserts the right Markdown reference automatically. If you want to use one of these as the post's share-preview image, copy its inserted path into the **Cover Image** field manually — the two aren't linked automatically.
+- **Cover Image is optional.** Leave it blank and the post falls back to `site.social_image` from `_config.yml` (or shows no preview image at all if that's unset too). Set it per-post when a specific image makes sense for that post's link preview.
 - **Drafts** live in `_drafts/` and don't appear on the live site. The load picker shows both posts and drafts, color-coded.
 - **Editing an existing post** and changing its title will delete the old file automatically once the new one is committed successfully — no orphaned duplicates.
 - **Handoff docs** — attach any `.md` or `.txt` file (a writeup, a methodology, notes from somewhere else) and the composer commits it to `/shared/` with a copyable link to drop into your post.
