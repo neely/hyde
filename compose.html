@@ -964,7 +964,7 @@ async function loadPost(filename, path, kind) {
       document.getElementById('f-layout').value  = get('layout') || 'post';
       document.getElementById('f-excerpt').value = get('excerpt');
       document.getElementById('f-image').value   = get('image');
-      const tagsRaw = get('tags');
+      const tagsRaw = get('categories') || get('tags');
       tags = tagsRaw ? tagsRaw.replace(/[\[\]]/g,'').split(',').map(t=>t.trim()).filter(Boolean) : [];
       renderTags();
       // Use front matter date first, fall back to filename date
@@ -1147,7 +1147,7 @@ function buildFrontMatter() {
   fm += `layout: ${layout}\n`;
   fm += `title: "${title.replace(/"/g,'\\"')}"\n`;
   if (date)        fm += `date: ${date}\n`;
-  if (tags.length) fm += `tags: [${tags.join(', ')}]\n`;
+  if (tags.length) fm += `categories: [${tags.join(', ')}]\n`;
   if (excerpt)     fm += `excerpt: "${excerpt.replace(/"/g,'\\"')}"\n`;
   if (image)       fm += `image: ${image}\n`;
   fm += '---\n';

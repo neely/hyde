@@ -2,7 +2,7 @@
 layout: post
 title: "Hello, Hyde"
 date: 2026-06-17
-tags: [hyde, meta]
+categories: [hyde, meta]
 excerpt: "This blog runs on Hyde — Jekyll, GitHub Pages, and a single HTML file that lets you write posts from your phone."
 ---
 
